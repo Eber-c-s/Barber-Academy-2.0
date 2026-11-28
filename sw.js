@@ -1,4 +1,4 @@
-const CACHE='barber-academy-v4-9-mobile360-20261128';
+const CACHE='barber-academy-v5-sync-20261128';
 const ROOT=new URL('./',self.location.href);
 const INDEX=new URL('index.html',ROOT).href;
 const OPTIONAL=['manifest.webmanifest','icon-192.png','icon-512.png','social-cover.jpg'].map(p=>new URL(p,ROOT).href);
