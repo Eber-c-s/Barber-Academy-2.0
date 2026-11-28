@@ -1,5 +1,2 @@
-BARBER ACADEMY 3.0
-Sube index.html, manifest.webmanifest, sw.js, icon-192.png e icon-512.png a la raíz del repositorio existente. Reemplaza index.html. No subas una carpeta que contenga estos archivos.
-Entra en la URL de GitHub Pages y recarga. Espera a que Inicio muestre Sin conexión preparado. En Safari: Compartir > Añadir a pantalla de inicio.
-El progreso usa la misma clave localStorage de 2.0; se conserva si mantienes el mismo origen y navegador. iOS puede usar almacenamiento separado para la app instalada.
-Los videos, enlaces y fotos externas necesitan Internet. El contenido didáctico, diagramas, cronómetro y evaluaciones están dentro de index.html. La disponibilidad sin conexión depende de que el navegador no borre su caché.
+BARBER ACADEMY 3.2
+Sube index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png y la carpeta assets/ a la raíz de tu repositorio GitHub Pages. Conserva la misma URL y el progreso local. Tras publicarlo, recarga la página; si está instalada, ciérrala y ábrela nuevamente. Las 13 miniaturas son ilustraciones de IA, no fotografías certificadas. El modo sin conexión necesita una primera carga en línea y que el navegador permita service workers.
