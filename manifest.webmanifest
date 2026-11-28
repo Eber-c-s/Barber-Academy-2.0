@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "Barber Academy 3.3",
+  "name": "Barber Academy 4.0",
   "short_name": "Barber Academy",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101216",
-  "theme_color": "#101216",
+  "background_color": "#0e1013",
+  "theme_color": "#0e1013",
   "icons": [
     {
       "src": "icon-192.png",
