@@ -1,4 +1,4 @@
-const CACHE='barber-academy-v3-2-20261128';
+const CACHE='barber-academy-v3-3-20261128';
 const ROOT=new URL('./',self.location.href);const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./assets/low.jpg','./assets/mid.jpg','./assets/taper.jpg','./assets/shadow.jpg','./assets/high.jpg','./assets/skin.jpg','./assets/drop.jpg','./assets/burst.jpg','./assets/temp.jpg','./assets/blow.jpg','./assets/hard.jpg','./assets/afro.jpg','./assets/beard.jpg'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('barber-academy-v3-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
