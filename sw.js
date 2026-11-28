@@ -1,5 +1,17 @@
-const CACHE='barber-academy-v4-0-20261128';
-const ROOT=new URL('./',self.location.href);const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./assets/low.jpg','./assets/mid.jpg','./assets/taper.jpg','./assets/shadow.jpg','./assets/high.jpg','./assets/skin.jpg','./assets/drop.jpg','./assets/burst.jpg','./assets/temp.jpg','./assets/blow.jpg','./assets/hard.jpg','./assets/afro.jpg','./assets/beard.jpg'].map(p=>new URL(p,ROOT).href);
-self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('barber-academy-v')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
-self.addEventListener('fetch',event=>{const r=event.request;if(r.method!=='GET')return;const url=new URL(r.url);if(url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;if(r.mode==='navigate'){event.respondWith(fetch(r).then(async response=>{if(response.ok){const copy=response.clone();try{await (await caches.open(CACHE)).put(new URL('./index.html',ROOT).href,copy);}catch(e){/* A cache failure must not block online navigation. */}}return response;}).catch(()=>caches.match(new URL('./index.html',ROOT).href)));return;}if(SHELL.includes(url.href)){event.respondWith(caches.match(r).then(hit=>hit||fetch(r)));}});
+const CACHE='barber-academy-v4-1-embedded-20261128';
+const ROOT=new URL('./',self.location.href);
+const INDEX=new URL('index.html',ROOT).href;
+const OPTIONAL=['manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
+self.addEventListener('install',event=>{event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ const response=await fetch(INDEX,{cache:'reload'});
+ if(!response.ok) throw new Error('No se pudo descargar index.html');
+ await cache.put(INDEX,response);
+ await Promise.allSettled(OPTIONAL.map(async url=>{const r=await fetch(url,{cache:'reload'});if(r.ok)await cache.put(url,r);}));
+ await self.skipWaiting();
+})());});
+self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('barber-academy-v')&&key!==CACHE)await caches.delete(key);}await self.clients.claim();})());});
+self.addEventListener('fetch',event=>{const r=event.request;const url=new URL(r.url);if(r.method!=='GET'||url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
+ if(r.mode==='navigate'){event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(r,{cache:'no-cache'});if(response.ok){await cache.put(INDEX,response.clone()).catch(()=>{});return response;}return (await cache.match(INDEX))||response;}catch(e){return (await cache.match(INDEX))||new Response('Abre Barber Academy con conexión a internet.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}})());return;}
+ if(OPTIONAL.includes(url.href)){event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(r);if(response.ok)await cache.put(url.href,response.clone()).catch(()=>{});return response;}catch(e){return (await cache.match(url.href))||Response.error();}})());}
+});
