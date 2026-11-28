@@ -1,7 +1,7 @@
-const CACHE='barber-academy-v4-1-embedded-20261128';
+const CACHE='barber-academy-v4-3-social-20261128';
 const ROOT=new URL('./',self.location.href);
 const INDEX=new URL('index.html',ROOT).href;
-const OPTIONAL=['manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
+const OPTIONAL=['manifest.webmanifest','icon-192.png','icon-512.png','social-cover.jpg'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>{event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  const response=await fetch(INDEX,{cache:'reload'});
